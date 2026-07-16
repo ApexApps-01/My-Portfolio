@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jamal Mandeya Ibrahim — App Designer, Apex Apps</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root{
+    --bg-0:#080b12;
+    --bg-1:#0e1320;
+    --bg-2:#141b2b;
+    --line:#232b3d;
+    --blue:#4f7cff;
+    --violet:#9b5cff;
+    --mint:#00e5a0;
+    --text-0:#eef1f6;
+    --text-1:#aab2c2;
+    --text-2:#6b7386;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg-0);
+    color:var(--text-0);
+    font-family:var(--font-body);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+
+  ::selection{background:var(--blue); color:#fff;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--mint);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;
+    height:1px;
+    background:var(--mint);
+    display:inline-block;
+  }
+
+  h1,h2,h3{font-family:var(--font-display); font-weight:700; letter-spacing:-0.02em;}
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    backdrop-filter:blur(14px);
+    background:rgba(8,11,18,0.72);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1180px;
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:18px;
+  }
+  .logo svg{width:26px; height:26px;}
+  .nav-links{
+    display:flex;
+    gap:34px;
+    font-size:14.5px;
+    color:var(--text-1);
+  }
+  .nav-links a:hover{color:var(--text-0);}
+  .nav-cta{
+    font-family:var(--font-mono);
+    font-size:13px;
+    padding:9px 18px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    color:var(--text-0);
+    transition:border-color .2s, background .2s;
+  }
+  .nav-cta:hover{border-color:var(--mint); background:rgba(0,229,160,0.06);}
+  .nav-toggle{display:none; background:none; border:none; color:var(--text-0); font-size:22px; cursor:pointer;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:118vh;
+    display:flex;
+    align-items:center;
+    padding:170px 0 120px;
+    overflow:hidden;
+  }
+
+  /* Background image — Photo by Erik Chistov on Pexels
+     (https://www.pexels.com/photo/abstract-blue-background-10002692/)
+     Swap the url() below for a different photo any time. */
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background-image:
+      linear-gradient(180deg, rgba(8,11,18,0.82), rgba(8,11,18,0.92)),
+      url('https://images.pexels.com/photos/10002692/pexels-photo-10002692.jpeg?auto=compress&cs=tinysrgb&w=1920');
+    background-size:cover;
+    background-position:center;
+  }
+
+  .mesh{
+    position:absolute;
+    inset:-20%;
+    z-index:0;
+    background:
+      radial-gradient(600px 600px at 15% 20%, rgba(79,124,255,0.28), transparent 60%),
+      radial-gradient(700px 700px at 85% 15%, rgba(155,92,255,0.24), transparent 60%),
+      radial-gradient(800px 800px at 60% 90%, rgba(0,229,160,0.10), transparent 60%);
+    animation: meshShift 22s ease-in-out infinite alternate;
+    filter:blur(10px);
+  }
+  @keyframes meshShift{
+    0%{ transform: translate(0,0) scale(1); }
+    100%{ transform: translate(-3%, 2%) scale(1.06); }
+  }
+
+  .grid-overlay{
+    position:absolute; inset:0; z-index:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 75%);
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 30%, black 20%, transparent 75%);
+  }
+
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:40px;
+    align-items:center;
+    width:100%;
+  }
+
+  .hero h1{
+    font-size:clamp(40px, 6vw, 74px);
+    line-height:1.04;
+    color:var(--text-0);
+  }
+  .hero h1 .grad{
+    background:linear-gradient(100deg, var(--blue), var(--violet) 60%, var(--mint));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero-tagline{
+    margin-top:22px;
+    font-size:18px;
+    color:var(--text-1);
+    max-width:480px;
+  }
+  .hero-tagline b{color:var(--text-0); font-weight:600;}
+
+  .hero-actions{
+    margin-top:38px;
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--font-mono);
+    font-size:14px;
+    padding:14px 26px;
+    border-radius:100px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn-primary{
+    background:linear-gradient(100deg, var(--blue), var(--violet));
+    color:#fff;
+    box-shadow:0 8px 30px -8px rgba(79,124,255,0.6);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 34px -8px rgba(155,92,255,0.65);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--text-0);
+  }
+  .btn-ghost:hover{border-color:var(--mint); color:var(--mint);}
+
+  .hero-stats{
+    display:flex;
+    gap:36px;
+    margin-top:56px;
+  }
+  .stat b{
+    display:block;
+    font-family:var(--font-display);
+    font-size:26px;
+    color:var(--text-0);
+  }
+  .stat span{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-2);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+
+  /* ===== PHONE MOCKUP ===== */
+  .phone-stage{
+    position:relative;
+    height:560px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .phone{
+    position:relative;
+    width:260px;
+    height:530px;
+    background:linear-gradient(160deg, #171d2c, #0c1019);
+    border-radius:38px;
+    border:1px solid #2a3346;
+    box-shadow:
+      0 40px 80px -30px rgba(0,0,0,0.7),
+      inset 0 0 0 1px rgba(255,255,255,0.03);
+    padding:10px;
+    animation: floatPhone 6s ease-in-out infinite;
+    transform:rotate(-4deg);
+    z-index:3;
+  }
+  @keyframes floatPhone{
+    0%,100%{ transform:rotate(-4deg) translateY(0); }
+    50%{ transform:rotate(-2deg) translateY(-16px); }
+  }
+
+  .phone-notch{
+    position:absolute;
+    top:10px; left:50%;
+    transform:translateX(-50%);
+    width:90px; height:18px;
+    background:#0c1019;
+    border-radius:0 0 14px 14px;
+    z-index:2;
+  }
+
+  .phone-screen{
+    width:100%; height:100%;
+    background:linear-gradient(175deg, #121729, #0a0d16 60%);
+    border-radius:28px;
+    overflow:hidden;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .screen-topbar{
+    padding:26px 18px 10px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--text-2);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  .screen-title{
+    padding:6px 18px 14px;
+  }
+  .screen-title h4{
+    font-family:var(--font-display);
+    font-size:19px;
+    color:var(--text-0);
+  }
+  .screen-title p{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    color:var(--mint);
+    margin-top:4px;
+  }
+
+  .app-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:10px 18px;
+    margin:0 12px 8px;
+    border-radius:14px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .app-icon{
+    width:36px; height:36px;
+    border-radius:10px;
+    flex-shrink:0;
+  }
+  .icon-a{background:linear-gradient(135deg, var(--blue), var(--violet));}
+  .icon-b{background:linear-gradient(135deg, var(--mint), #1e9e78);}
+  .icon-c{background:linear-gradient(135deg, #ff8a5c, #e05252);}
+  .icon-d{background:linear-gradient(135deg, #ffd15c, #e0a032);}
+
+  .app-meta b{
+    display:block;
+    font-size:12.5px;
+    color:var(--text-0);
+    font-weight:600;
+  }
+  .app-meta span{
+    font-size:10.5px;
+    color:var(--text-2);
+    font-family:var(--font-mono);
+  }
+
+  .screen-navbar{
+    margin-top:auto;
+    display:flex;
+    justify-content:space-around;
+    padding:14px 0 20px;
+    border-top:1px solid rgba(255,255,255,0.05);
+  }
+  .navdot{
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--text-2);
+  }
+  .navdot.active{background:var(--mint); box-shadow:0 0 8px var(--mint);}
+
+  /* floating app icons around phone */
+  .floaticon{
+    position:absolute;
+    width:52px; height:52px;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:20px;
+    color:#fff;
+    box-shadow:0 14px 30px -10px rgba(0,0,0,0.6);
+    z-index:4;
+    animation: driftIcon 7s ease-in-out infinite;
+  }
+  .fi-1{ top:6%; left:2%; background:linear-gradient(135deg, var(--blue), #6f9bff); animation-delay:0s; }
+  .fi-2{ top:18%; right:0%; background:linear-gradient(135deg, var(--violet), #c48bff); animation-delay:1.2s; }
+  .fi-3{ bottom:22%; left:-4%; background:linear-gradient(135deg, var(--mint), #4de3b2); animation-delay:2.4s; }
+  .fi-4{ bottom:4%; right:8%; background:linear-gradient(135deg, #ff8a5c, #ffb28a); animation-delay:0.6s; }
+  .fi-5{ top:48%; left:88%; width:40px; height:40px; font-size:16px; background:linear-gradient(135deg, #ffd15c, #ffe08a); animation-delay:1.8s; }
+
+  @keyframes driftIcon{
+    0%,100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-22px) rotate(6deg); }
+  }
+
+  /* ===== SECTION SHARED ===== */
+  section{
+    position:relative;
+    padding:120px 0;
+  }
+  .section-head{
+    max-width:600px;
+    margin-bottom:60px;
+  }
+  .section-head h2{
+    font-size:clamp(30px, 4vw, 44px);
+    color:var(--text-0);
+  }
+  .section-head p{
+    margin-top:16px;
+    color:var(--text-1);
+    font-size:16.5px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about{
+    border-top:1px solid var(--line);
+    background:var(--bg-1);
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.8fr 1.2fr;
+    gap:60px;
+    align-items:start;
+  }
+  .about-card{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:34px;
+  }
+  .peak-mark{
+    width:64px; height:64px;
+    margin-bottom:22px;
+  }
+  .about-card h3{
+    font-size:22px;
+    color:var(--text-0);
+    margin-bottom:8px;
+  }
+  .about-card span{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--mint);
+  }
+  .about-body p{
+    color:var(--text-1);
+    font-size:16px;
+    margin-bottom:20px;
+  }
+  .about-body p b{color:var(--text-0); font-weight:600;}
+  .about-facts{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:16px;
+    margin-top:28px;
+  }
+  .fact{
+    border-left:2px solid var(--violet);
+    padding-left:14px;
+  }
+  .fact b{display:block; font-family:var(--font-display); font-size:15px; color:var(--text-0);}
+  .fact span{font-family:var(--font-mono); font-size:11.5px; color:var(--text-2);}
+
+  /* ===== SKILLS ===== */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:20px;
+    overflow:hidden;
+  }
+  .skill-card{
+    background:var(--bg-0);
+    padding:34px 28px;
+    transition:background .25s;
+  }
+  .skill-card:hover{background:var(--bg-1);}
+  .skill-num{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-2);
+  }
+  .skill-card h3{
+    font-size:19px;
+    margin:14px 0 10px;
+    color:var(--text-0);
+  }
+  .skill-card p{
+    font-size:14.5px;
+    color:var(--text-1);
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials{
+    background:var(--bg-1);
+    border-top:1px solid var(--line);
+  }
+  .testimonial-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:26px;
+  }
+  .testimonial-card{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:32px;
+    display:flex;
+    flex-direction:column;
+  }
+  .quote-mark{
+    font-family:var(--font-display);
+    font-size:42px;
+    line-height:1;
+    background:linear-gradient(100deg, var(--blue), var(--violet));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin-bottom:6px;
+  }
+  .testimonial-card p{
+    color:var(--text-1);
+    font-size:15px;
+    flex-grow:1;
+    margin-bottom:24px;
+  }
+  .testimonial-author{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .author-avatar{
+    width:42px; height:42px;
+    border-radius:50%;
+    flex-shrink:0;
+  }
+  .ta-1{background:linear-gradient(135deg, var(--blue), var(--violet));}
+  .ta-2{background:linear-gradient(135deg, var(--mint), #1e9e78);}
+  .ta-3{background:linear-gradient(135deg, #ff8a5c, #e05252);}
+  .testimonial-author b{
+    display:block;
+    font-size:14px;
+    color:var(--text-0);
+    font-weight:600;
+  }
+  .testimonial-author span{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--text-2);
+  }
+
+  /* ===== GALLERY ===== */
+  .gallery{
+    background:var(--bg-1);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:26px;
+  }
+  .app-card{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:20px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform .25s, border-color .25s;
+  }
+  .app-card:hover{transform:translateY(-6px); border-color:var(--blue);}
+  .app-preview{
+    height:170px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .ap-1{background:linear-gradient(135deg, #1a2440, #0e1320);}
+  .ap-2{background:linear-gradient(135deg, #221a40, #0e1320);}
+  .ap-3{background:linear-gradient(135deg, #10382e, #0e1320);}
+  .ap-4{background:linear-gradient(135deg, #3a2416, #0e1320);}
+  .app-preview .badge{
+    width:64px; height:64px;
+    border-radius:18px;
+  }
+  .app-body{padding:24px;}
+  .app-body h3{font-size:18px; color:var(--text-0); margin-bottom:6px;}
+  .app-body p{font-size:14px; color:var(--text-1); margin-bottom:16px;}
+  .tag-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .tag{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--mint);
+    background:rgba(0,229,160,0.08);
+    border:1px solid rgba(0,229,160,0.2);
+    padding:4px 10px;
+    border-radius:100px;
+  }
+
+  /* ===== TECHNOLOGIES ===== */
+  .tech{
+    background:var(--bg-0);
+  }
+  .tech-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:16px;
+  }
+  .tech-item{
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px 18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:var(--bg-1);
+    transition:border-color .2s, transform .2s;
+  }
+  .tech-item:hover{border-color:var(--blue); transform:translateY(-3px);}
+  .tech-dot{
+    width:10px; height:10px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--blue), var(--violet));
+    flex-shrink:0;
+  }
+  .tech-item span{
+    font-family:var(--font-mono);
+    font-size:13.5px;
+    color:var(--text-0);
+  }
+
+  /* ===== CONTACT ===== */
+  .contact{
+    background:var(--bg-1);
+    border-top:1px solid var(--line);
+  }
+  .contact-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:60px;
+  }
+  .contact-info h2{font-size:clamp(28px, 4vw, 40px); margin-bottom:18px;}
+  .contact-info p{color:var(--text-1); font-size:16px; margin-bottom:28px; max-width:400px;}
+  .contact-line{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-family:var(--font-mono);
+    font-size:14px;
+    color:var(--text-0);
+    margin-bottom:14px;
+  }
+  .contact-line .dot{width:8px; height:8px; border-radius:50%; background:var(--mint);}
+
+  form{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:36px;
+  }
+  .field{margin-bottom:20px;}
+  .field label{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--text-2);
+    margin-bottom:8px;
+  }
+  .field input, .field textarea{
+    width:100%;
+    background:var(--bg-0);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:13px 14px;
+    color:var(--text-0);
+    font-family:var(--font-body);
+    font-size:14.5px;
+    outline:none;
+    transition:border-color .2s;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--blue);}
+  .field textarea{resize:vertical; min-height:110px;}
+
+  .submit-btn{
+    width:100%;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(100deg, var(--blue), var(--violet));
+    color:#fff;
+    font-family:var(--font-mono);
+    font-size:14px;
+    padding:15px;
+    border-radius:10px;
+    transition:opacity .2s;
+  }
+  .submit-btn:hover{opacity:0.9;}
+  .form-note{
+    margin-top:14px;
+    font-size:12px;
+    color:var(--text-2);
+    text-align:center;
+    font-family:var(--font-mono);
+  }
+  .form-success{
+    display:none;
+    text-align:center;
+    padding:20px;
+    color:var(--mint);
+    font-family:var(--font-mono);
+    font-size:14px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    padding:40px 0;
+    border-top:1px solid var(--line);
+    background:var(--bg-0);
+  }
+  .footer-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .footer-inner p{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--text-2);
+  }
+  .footer-links{display:flex; gap:22px;}
+  .footer-links a{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--text-1);
+  }
+  .footer-links a:hover{color:var(--mint);}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:920px){
+    .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .hero-inner{grid-template-columns:1fr;}
+    .phone-stage{height:460px; margin-top:20px;}
+    .skills-grid{grid-template-columns:repeat(2,1fr);}
+    .tech-grid{grid-template-columns:repeat(3,1fr);}
+    .gallery-grid{grid-template-columns:1fr;}
+    .testimonial-grid{grid-template-columns:1fr;}
+  }
+
+  @media (max-width:640px){
+    .wrap{padding:0 20px;}
+    .nav-links{
+      position:fixed;
+      top:64px; left:0; right:0;
+      flex-direction:column;
+      background:var(--bg-1);
+      border-bottom:1px solid var(--line);
+      padding:20px;
+      gap:18px;
+      display:none;
+    }
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:block;}
+    .hero{padding-top:120px;}
+    .hero-stats{gap:24px; flex-wrap:wrap;}
+    .skills-grid{grid-template-columns:1fr;}
+    .tech-grid{grid-template-columns:repeat(2,1fr);}
+    .about-facts{grid-template-columns:1fr;}
+    .phone{width:220px; height:460px;}
+    .floaticon{width:42px; height:42px; font-size:16px;}
+    section{padding:80px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">
+      <svg viewBox="0 0 48 48" fill="none">
+        <defs>
+          <linearGradient id="peakGrad" x1="0" y1="0" x2="48" y2="48">
+            <stop offset="0%" stop-color="#4f7cff"/>
+            <stop offset="100%" stop-color="#00e5a0"/>
+          </linearGradient>
+        </defs>
+        <path d="M4 40L18 12L24 24L30 10L44 40H4Z" fill="url(#peakGrad)"/>
+      </svg>
+      Apex Apps
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#tech">Technologies</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Let's talk</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="mesh"></div>
+  <div class="grid-overlay"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">App Designer · CEO, Apex Apps</div>
+      <h1>Design that <span class="grad">reaches the peak.</span></h1>
+      <p class="hero-tagline">I'm <b>Jamal Mandeya Ibrahim</b> — I design mobile apps people actually enjoy using, and I build the platform that gets them into hands.</p>
+      <div class="hero-actions">
+        <a href="#gallery" class="btn btn-primary">View my work</a>
+        <a href="#contact" class="btn btn-ghost">Start a project</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>40+</b><span>Apps designed</span></div>
+        <div class="stat"><b>6</b><span>Years in the field</span></div>
+        <div class="stat"><b>1</b><span>Platform built — Apex</span></div>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="floaticon fi-1">A</div>
+      <div class="floaticon fi-2">◆</div>
+      <div class="floaticon fi-3">▲</div>
+      <div class="floaticon fi-4">●</div>
+      <div class="floaticon fi-5">✦</div>
+
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="screen-topbar"><span>9:41</span><span>●●●●</span></div>
+          <div class="screen-title">
+            <h4>Apex Apps</h4>
+            <p>&#9650; Featured today</p>
+          </div>
+          <div class="app-row">
+            <div class="app-icon icon-a"></div>
+            <div class="app-meta"><b>Summit Notes</b><span>Productivity · 4.9</span></div>
+          </div>
+          <div class="app-row">
+            <div class="app-icon icon-b"></div>
+            <div class="app-meta"><b>Basecamp Fit</b><span>Health · 4.8</span></div>
+          </div>
+          <div class="app-row">
+            <div class="app-icon icon-c"></div>
+            <div class="app-meta"><b>Ridge Wallet</b><span>Finance · 4.7</span></div>
+          </div>
+          <div class="app-row">
+            <div class="app-icon icon-d"></div>
+            <div class="app-meta"><b>Trail Chat</b><span>Social · 4.9</span></div>
+          </div>
+          <div class="screen-navbar">
+            <div class="navdot active"></div>
+            <div class="navdot"></div>
+            <div class="navdot"></div>
+            <div class="navdot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-card">
+      <svg class="peak-mark" viewBox="0 0 48 48" fill="none">
+        <path d="M4 40L18 12L24 24L30 10L44 40H4Z" fill="url(#peakGrad)"/>
+      </svg>
+      <h3>Jamal Mandeya Ibrahim</h3>
+      <span>App Designer · CEO, Apex Apps</span>
+    </div>
+    <div class="about-body">
+      <p>I started out sketching app screens on paper before I ever touched Figma. Since then I've designed and shipped <b>mobile products across health, finance, and social</b> — always with the same question in mind: what's the smallest, clearest version of this screen?</p>
+      <p>Apex Apps grew out of a simple frustration: independent app makers needed a straightforward place to distribute their work without fighting a bureaucratic storefront. I now split my time between <b>designing interfaces for clients</b> and <b>building Apex Apps</b> into that home.</p>
+      <div class="about-facts">
+        <div class="fact"><b>Based in</b><span>Accra, Ghana</span></div>
+        <div class="fact"><b>Focus</b><span>Mobile-first product design</span></div>
+        <div class="fact"><b>Currently</b><span>Building Apex Apps v2</span></div>
+        <div class="fact"><b>Open to</b><span>Freelance & partnerships</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Skills</div>
+      <h2>What I bring to a project</h2>
+      <p>Six areas I return to on nearly every engagement, from first sketch to shipped build.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-num">01</div>
+        <h3>UI Design</h3>
+        <p>Clean, purposeful interfaces built on real type and spacing systems — not just pretty screens.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-num">02</div>
+        <h3>UX & Flow Design</h3>
+        <p>Mapping how someone actually moves through an app, then cutting every step that doesn't earn its place.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-num">03</div>
+        <h3>Brand Identity</h3>
+        <p>Logos, color systems, and voice that make an app recognizable at a glance — like Apex's own peak mark.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-num">04</div>
+        <h3>Prototyping</h3>
+        <p>Interactive prototypes that feel real enough to test with actual users before a line of code is written.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-num">05</div>
+        <h3>Design Systems</h3>
+        <p>Component libraries that keep a growing product consistent across every screen and every designer.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-num">06</div>
+        <h3>User Research</h3>
+        <p>Short, focused interviews and usability sessions that tell me what to fix before launch, not after.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Testimonials</div>
+      <h2>What clients say</h2>
+      <p>A few words from people I've designed and shipped apps with.</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p>Jamal turned a messy idea into a clean, working prototype in under two weeks. He asks the right questions before he ever opens Figma.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar ta-1"></div>
+          <div>
+            <b>Amara Kone</b>
+            <span>Founder, Basecamp Fit</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p>We handed him a rough spec and got back a design system our whole engineering team could actually build from. No back and forth needed.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar ta-2"></div>
+          <div>
+            <b>David Owusu</b>
+            <span>Product Lead, Ridge Wallet</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p>Apex Apps made distribution painless, and Jamal's redesign of our onboarding cut drop-off by half in the first month.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar ta-3"></div>
+          <div>
+            <b>Naledi Dube</b>
+            <span>Co-founder, Trail Chat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">App Gallery</div>
+      <h2>A few things I've shipped</h2>
+      <p>Selected apps I've designed, including several distributed through Apex Apps.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="app-card">
+        <div class="app-preview ap-1"><div class="badge icon-a"></div></div>
+        <div class="app-body">
+          <h3>Summit Notes</h3>
+          <p>A minimal note-taking app for people who think in outlines, not blank pages.</p>
+          <div class="tag-row"><span class="tag">UI Design</span><span class="tag">Design System</span></div>
+        </div>
+      </div>
+      <div class="app-card">
+        <div class="app-preview ap-2"><div class="badge icon-b"></div></div>
+        <div class="app-body">
+          <h3>Basecamp Fit</h3>
+          <p>A training log built around weekly goals instead of daily guilt trips.</p>
+          <div class="tag-row"><span class="tag">UX Flow</span><span class="tag">Prototyping</span></div>
+        </div>
+      </div>
+      <div class="app-card">
+        <div class="app-preview ap-3"><div class="badge icon-c"></div></div>
+        <div class="app-body">
+          <h3>Ridge Wallet</h3>
+          <p>A budgeting app that shows where money actually went, in one glance.</p>
+          <div class="tag-row"><span class="tag">UI Design</span><span class="tag">Research</span></div>
+        </div>
+      </div>
+      <div class="app-card">
+        <div class="app-preview ap-4"><div class="badge icon-d"></div></div>
+        <div class="app-body">
+          <h3>Trail Chat</h3>
+          <p>Group messaging for small communities, designed to feel calmer than the big platforms.</p>
+          <div class="tag-row"><span class="tag">Brand Identity</span><span class="tag">UI Design</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tech" id="tech">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Technologies I Use</div>
+      <h2>The toolkit behind the work</h2>
+      <p>From first wireframe to the app landing on someone's home screen.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-item"><span class="tech-dot"></span><span>Figma</span></div>
+      <div class="tech-item"><span class="tech-dot"></span><span>Adobe XD</span></div>
+      <div class="tech-item"><span class="tech-dot"></span><span>Sketch</span></div>
+      <div class="tech-item"><span class="tech-dot"></span><span>Android Studio</span></div>
+      <div class="tech-item"><span class="tech-dot"></span><span>Kotlin</span></div>
+      <div class="tech-item"><span class="tech-dot"></span><span>Swift UI</span></div>
+      <div class="tech-item"><span class="tech-dot"></span><span>HTML / CSS / JS</span></div>
+      <div class="tech-item"><span class="tech-dot"></span><span>Firebase</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's build something worth downloading.</h2>
+      <p>Have an app idea, a redesign, or a distribution question about Apex Apps? Send me a note — I read every message myself.</p>
+      <div class="contact-line"><span class="dot"></span> imamdobia@gmail.com</div>
+      <div class="contact-line"><span class="dot"></span> Accra, Ghana · Remote friendly</div>
+      <div class="contact-line"><span class="dot"></span> Usually replies within 48 hours</div>
+    </div>
+    <div>
+      <form id="contactForm" action="https://formspree.io/f/mlgqjrak" method="POST">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me a bit about your project..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send message</button>
+      </form>
+      <div class="form-success" id="formSuccess">✓ Thanks — your message has been noted. I'll reach out soon.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© 2026 Jamal Mandeya Ibrahim · Apex Apps</p>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const form = document.getElementById('contactForm');
+  const success = document.getElementById('formSuccess');
+  form.addEventListener('submit', (e) => {
+    form.style.display = 'none';
+    success.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
